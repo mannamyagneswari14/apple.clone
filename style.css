@@ -1,0 +1,1433 @@
+/* ==========================================================================
+   Apple Clone Premium Stylesheet
+   ========================================================================== */
+
+/* Design Tokens & Custom Properties */
+:root {
+    --sf-font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --logo-font-family: 'Outfit', sans-serif;
+    
+    /* Colors */
+    --global-nav-bg: rgba(22, 22, 23, 0.8);
+    --global-nav-border: rgba(255, 255, 255, 0.1);
+    --global-nav-text: #f5f5f7;
+    --global-nav-text-hover: #ffffff;
+    
+    --color-bg-light: #ffffff;
+    --color-bg-dark: #000000;
+    --color-bg-gray: #f5f5f7;
+    
+    --color-text-dark: #1d1d1f;
+    --color-text-dark-dim: #86868b;
+    --color-text-light: #f5f5f7;
+    --color-text-light-dim: #86868b;
+    
+    --color-blue-accent: #0066cc;
+    --color-blue-hover: #0077ed;
+    --color-blue-link: #0066cc;
+    --color-blue-link-hover: #0077ed;
+    
+    /* Layout */
+    --nav-height: 48px;
+    --grid-gap: 12px;
+    
+    /* Transitions */
+    --transition-fast: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-medium: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-slow: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--sf-font-family);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+}
+
+li {
+    list-style: none;
+}
+
+.visuallyhidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ==========================================================================
+   Header & Navigation (Glassmorphic)
+   ========================================================================== */
+#globalheader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background-color: var(--global-nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--global-nav-border);
+    z-index: 9999;
+}
+
+#globalnav {
+    max-width: 1024px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.globalnav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.globalnav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.globalnav-mobile-buttons {
+    display: none;
+}
+
+#globalnav-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.globalnav-item {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+}
+
+.globalnav-link {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--global-nav-text);
+    opacity: 0.8;
+    letter-spacing: -0.01em;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+}
+
+.globalnav-link:hover {
+    opacity: 1;
+    color: var(--global-nav-text-hover);
+}
+
+.globalnav-link svg {
+    transition: var(--transition-fast);
+}
+
+.globalnav-link:hover svg {
+    fill: var(--global-nav-text-hover);
+}
+
+/* Hamburger mobile menu button styling */
+.globalnav-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 18px;
+    height: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 20px;
+    z-index: 10000;
+}
+
+.globalnav-menu-toggle-bar {
+    width: 100%;
+    height: 1.2px;
+    background-color: var(--global-nav-text);
+    transition: var(--transition-fast);
+    transform-origin: center;
+}
+
+/* ==========================================================================
+   Ribbon (cashback promo)
+   ========================================================================== */
+#promo-ribbon {
+    margin-top: var(--nav-height);
+    background-color: #161617;
+    color: #f5f5f7;
+    font-size: 14px;
+    line-height: 1.42859;
+    text-align: center;
+    padding: 12px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ribbon-content {
+    max-width: 900px;
+    margin: 0 auto;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.ribbon-link {
+    color: #2997ff;
+    display: inline-block;
+    margin-left: 4px;
+    font-weight: 500;
+}
+
+.ribbon-link:hover {
+    text-decoration: underline;
+    color: #51a8ff;
+}
+
+.ribbon-link .arrow {
+    font-size: 10px;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.ribbon-link:hover .arrow {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Hero Banners
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    min-height: 520px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background-color: var(--color-bg-dark);
+}
+
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-top: 55px;
+    z-index: 2;
+}
+
+.hero-text-content {
+    max-width: 800px;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 6px;
+    animation: fadeInDown 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-title.logo-font {
+    font-family: var(--logo-font-family);
+    background: linear-gradient(135deg, #ffffff 40%, #a2a2a2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subhead {
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    color: var(--color-text-light);
+}
+
+.hero-status {
+    font-size: 19px;
+    color: #86868b;
+    margin-bottom: 18px;
+    font-weight: 400;
+}
+
+.hero-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s both;
+}
+
+/* Button & Link Classes */
+.apple-button {
+    font-size: 17px;
+    line-height: 1.17647;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    background-color: var(--color-blue-accent);
+    color: #ffffff;
+    padding: 11px 21px;
+    border-radius: 980px;
+    display: inline-block;
+    border: 1px solid transparent;
+}
+
+.apple-button:hover {
+    background-color: var(--color-blue-hover);
+}
+
+.apple-button-secondary {
+    font-size: 17px;
+    line-height: 1.17647;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    background-color: transparent;
+    color: var(--color-blue-accent);
+    padding: 11px 21px;
+    border-radius: 980px;
+    display: inline-block;
+    border: 1px solid var(--color-blue-accent);
+}
+
+.apple-button-secondary:hover {
+    background-color: var(--color-blue-accent);
+    color: #ffffff;
+}
+
+.apple-button-link {
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--color-blue-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.apple-button-link:hover {
+    color: var(--color-blue-hover);
+    text-decoration: underline;
+}
+
+.apple-button-link .chevron {
+    font-size: 13px;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.apple-button-link:hover .chevron {
+    transform: translateX(4px);
+}
+
+.hero-bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-bg-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-section:hover .hero-bg-image {
+    transform: scale(1.03);
+}
+
+/* Hero Themes */
+.dark-hero {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.light-hero {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.light-hero .hero-subhead {
+    color: #1d1d1f;
+}
+
+/* WWDC Special style fallback gradient */
+#hero-wwdc .hero-bg-container {
+    background: radial-gradient(circle at center, rgba(147,51,234,0.15) 0%, rgba(59,130,246,0.1) 40%, #000000 70%);
+}
+
+#hero-wwdc .hero-bg-image {
+    background-position: bottom center;
+    background-size: cover;
+}
+
+/* MacBook Air specific adjustments */
+#hero-macbook .hero-bg-image {
+    background-position: bottom center;
+    background-size: cover;
+    height: 100%;
+    top: 0;
+    position: absolute;
+}
+
+/* iPhone Hero and CSS Graphic */
+.dark-hero-iphone {
+    background: radial-gradient(circle at bottom, #111e30 0%, #000000 60%);
+    color: #ffffff;
+}
+
+.iphone-glow-overlay {
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(147,197,253,0.3) 0%, rgba(30,58,138,0.1) 50%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.iphone-vector-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 3;
+    perspective: 800px;
+}
+
+.iphone-frame {
+    width: 200px;
+    height: 380px;
+    background-color: #18181b;
+    border: 5px solid #3f3f46;
+    border-bottom: none;
+    border-radius: 36px 36px 0 0;
+    padding: 10px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
+    transform: rotateX(15deg);
+    transition: var(--transition-slow);
+}
+
+.hero-section:hover .iphone-frame {
+    transform: rotateX(5deg) scale(1.04);
+}
+
+.iphone-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #09090b 0%, #1f2937 100%);
+    border-radius: 28px 28px 0 0;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.iphone-screen::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: -50%;
+    width: 200%;
+    height: 150%;
+    background: linear-gradient(135deg, rgba(147,197,253,0.15) 0%, transparent 40%);
+    transform: rotate(30deg);
+}
+
+.dynamic-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 16px;
+    background-color: #000000;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+/* ==========================================================================
+   Product Grid (6 Promos)
+   ========================================================================== */
+.product-grid-section {
+    width: 100%;
+    background-color: var(--color-bg-dark);
+    padding: 0 6px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 2560px;
+    margin: 0 auto;
+}
+
+.grid-card {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-top: 50px;
+}
+
+.card-content {
+    max-width: 360px;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.card-title {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+}
+
+.card-series {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e30000;
+    letter-spacing: 0.15em;
+    margin-top: -4px;
+    margin-bottom: 6px;
+}
+
+.card-subhead {
+    font-size: 18px;
+    line-height: 1.33334;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    margin-bottom: 12px;
+}
+
+.card-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.grid-card:hover .card-bg {
+    transform: scale(1.025);
+}
+
+/* Card Themes */
+.dark-card {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.dark-card .card-subhead {
+    color: #86868b;
+}
+
+.light-card {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.light-card .card-subhead {
+    color: #86868b;
+}
+
+/* Card Visual fallbacks/vectors */
+#card-child-safety {
+    background: radial-gradient(circle at center, #110e20 0%, #05040a 100%);
+}
+
+.safety-graphic {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shield-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+#card-student-mac {
+    background-color: #000000;
+    background: linear-gradient(180deg, #d4e3f5 0%, #f5f8fc 100%);
+}
+
+.student-mac-bg {
+    background-image: radial-gradient(circle at bottom, rgba(59,130,246,0.06) 0%, transparent 60%);
+}
+
+#card-ipad-air {
+    background-color: #000000;
+}
+
+.ipad-air-bg {
+    background: radial-gradient(circle at bottom, #111 0%, #000 65%);
+}
+
+.ipad-mockup {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 340px;
+    background-color: #1e1b29;
+    border: 8px solid #2e2a3a;
+    border-radius: 24px;
+    padding: 6px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+    transition: var(--transition-slow);
+}
+
+.grid-card:hover .ipad-mockup {
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.ipad-bezels {
+    width: 100%;
+    height: 100%;
+    background-color: #0c0b11;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.ipad-screen-art {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+    opacity: 0.85;
+    filter: saturate(1.2);
+}
+
+#card-airpods {
+    background-color: #08080a;
+}
+
+.airpods-bg {
+    background: radial-gradient(circle at bottom, #111721 0%, #000 60%);
+}
+
+.airpods-svg-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+}
+
+.airpods-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.7));
+}
+
+#card-watch {
+    background-color: #ffffff;
+}
+
+.watch-bg {
+    background: radial-gradient(circle at center, #fbfbfd 0%, #f5f5f7 100%);
+}
+
+.watch-mockup {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 260px;
+    transition: var(--transition-slow);
+}
+
+.grid-card:hover .watch-mockup {
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.watch-case {
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a;
+    border: 4px solid #475569;
+    border-radius: 36px;
+    padding: 10px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.watch-screen {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    border-radius: 26px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.watch-ring-red, .watch-ring-green, .watch-ring-blue {
+    position: absolute;
+    border-radius: 50%;
+    border: 3.5px solid transparent;
+}
+
+.watch-ring-red {
+    width: 100px;
+    height: 100px;
+    border-top-color: #ef4444;
+    border-right-color: #ef4444;
+    transform: rotate(30deg);
+}
+
+.watch-ring-green {
+    width: 84px;
+    height: 84px;
+    border-top-color: #22c55e;
+    border-right-color: #22c55e;
+    transform: rotate(-45deg);
+}
+
+.watch-ring-blue {
+    width: 68px;
+    height: 68px;
+    border-top-color: #06b6d4;
+    border-right-color: #06b6d4;
+    transform: rotate(60deg);
+}
+
+.watch-time {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.watch-crown {
+    position: absolute;
+    right: -8px;
+    top: 30%;
+    width: 8px;
+    height: 25px;
+    background-color: #64748b;
+    border-radius: 0 4px 4px 0;
+}
+
+#card-trade-in {
+    background-color: #f5f5f7;
+}
+
+.tradein-bg {
+    background: radial-gradient(circle at center, #ffffff 0%, #f5f5f7 100%);
+}
+
+.trade-in-arrows {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 180px;
+}
+
+.arrows-circle {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Apple TV+ Carousel
+   ========================================================================== */
+.apple-tv-section {
+    width: 100%;
+    background-color: #000000;
+    padding: 60px 0;
+    overflow: hidden;
+}
+
+.tv-slider-container {
+    position: relative;
+    max-width: 980px;
+    height: 480px;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+}
+
+.tv-slider-track {
+    display: flex;
+    width: 400%; /* 4 slides */
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tv-slide {
+    width: 25%;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+    opacity: 0.4;
+    transition: opacity 0.6s ease;
+}
+
+.tv-slide.active {
+    opacity: 1;
+}
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.slide-details {
+    position: absolute;
+    bottom: 40px;
+    left: 45px;
+    max-width: 450px;
+    color: #ffffff;
+    z-index: 10;
+    text-align: left;
+}
+
+.slide-details .genre {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a1a1aa;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.slide-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.slide-desc {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #d4d4d8;
+    margin-bottom: 20px;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+}
+
+.slide-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 980px;
+}
+
+.slide-btn:hover {
+    background-color: rgba(255,255,255,0.9);
+    transform: scale(1.02);
+}
+
+/* Slider Controls */
+.slider-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: none;
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    transition: var(--transition-fast);
+    backdrop-filter: blur(5px);
+}
+
+.slider-control:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.slider-control.prev {
+    left: 20px;
+}
+
+.slider-control.next {
+    right: 20px;
+}
+
+.tv-dots-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+
+.tv-dots-container .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.tv-dots-container .dot.active {
+    background-color: #ffffff;
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+#ac-globalfooter {
+    background-color: var(--color-bg-gray);
+    color: #86868b;
+    font-size: 12px;
+    line-height: 1.33334;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding: 0 22px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 17px 0 21px;
+}
+
+.footer-notes {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-notes ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-notes li {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.footer-directory {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.directory-column {
+    flex: 1 1 18%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 150px;
+}
+
+.directory-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.directory-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 9px;
+    letter-spacing: -0.01em;
+}
+
+.directory-group ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.directory-group li a {
+    color: #515154;
+    display: inline-block;
+}
+
+.directory-group li a:hover {
+    color: var(--color-text-dark);
+    text-decoration: underline;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 15px;
+}
+
+.footer-shop {
+    margin-bottom: 5px;
+    color: #515154;
+}
+
+.footer-shop a {
+    color: var(--color-blue-link);
+}
+
+.footer-shop a:hover {
+    text-decoration: underline;
+}
+
+.footer-divider {
+    border: none;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.footer-legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.copyright {
+    color: #515154;
+}
+
+.legal-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.legal-links a {
+    color: #515154;
+    border-right: 1px solid rgba(0,0,0,0.15);
+    padding-right: 15px;
+}
+
+.legal-links a:last-child {
+    border: none;
+    padding: 0;
+}
+
+.legal-links a:hover {
+    color: var(--color-text-dark);
+    text-decoration: underline;
+}
+
+.locale {
+    display: flex;
+    align-items: center;
+}
+
+.locale-link {
+    color: #515154;
+}
+
+.locale-link:hover {
+    color: var(--color-text-dark);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Animations & Scroll Effects
+   ========================================================================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Added Styles for Apple India Clone */
+.hero-logo-wrapper {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-logo-img {
+    height: 70px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.apple-button-secondary-white {
+    font-size: 17px;
+    line-height: 1.17647;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 11px 21px;
+    border-radius: 980px;
+    display: inline-block;
+    border: 1px solid #ffffff;
+    transition: var(--transition-fast);
+}
+
+.apple-button-secondary-white:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.light-hero-iphone {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.light-hero-iphone .hero-subhead {
+    color: #1d1d1f;
+}
+
+/* ==========================================================================
+   Responsive Media Queries (Responsive Design)
+   ========================================================================== */
+
+/* Desktop Navigation Settings */
+@media only screen and (min-width: 769px) {
+    .globalnav-header {
+        display: none !important;
+    }
+}
+
+/* Tablet & Smaller Screens */
+@media only screen and (max-width: 768px) {
+    :root {
+        --nav-height: 48px;
+    }
+    
+    .hide-mobile {
+        display: none !important;
+    }
+    
+    .globalnav-mobile-buttons {
+        display: flex;
+        align-items: center;
+    }
+    
+    .globalnav-mobile-buttons button {
+        background: none;
+        border: none;
+        color: var(--global-nav-text);
+        cursor: pointer;
+        padding: 8px;
+        margin-left: 10px;
+        opacity: 0.8;
+    }
+    
+    .globalnav-mobile-buttons button:hover {
+        opacity: 1;
+    }
+    
+    .globalnav-menu-toggle {
+        display: flex;
+    }
+    
+    /* Mobile Navigation Dropdown */
+    #globalnav-list {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        height: 0;
+        background-color: #000000;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 0 40px;
+        overflow: hidden;
+        z-index: 9998;
+        transition: height 0.3s cubic-bezier(0.25, 1, 0.5, 1), padding 0.3s ease;
+    }
+    
+    #globalnav-list.menu-open {
+        height: calc(100vh - var(--nav-height));
+        padding-top: 30px;
+        padding-bottom: 50px;
+        overflow-y: auto;
+    }
+    
+    .globalnav-item {
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .globalnav-link {
+        font-size: 24px;
+        font-weight: 500;
+        padding: 16px 0;
+        width: 100%;
+        display: block;
+    }
+    
+    /* Toggle Hamburger Animation */
+    #globalnav-menu-toggle[aria-expanded="true"] .line-1 {
+        transform: translateY(5px) rotate(45deg);
+    }
+    
+    #globalnav-menu-toggle[aria-expanded="true"] .line-2 {
+        transform: translateY(-5px) rotate(-45deg);
+    }
+    
+    /* Heroes */
+    .hero-title {
+        font-size: 40px;
+    }
+    
+    .hero-subhead {
+        font-size: 20px;
+    }
+    
+    .hero-status {
+        font-size: 16px;
+    }
+    
+    /* Grid */
+    .grid-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    
+    .grid-card {
+        height: 480px;
+    }
+    
+    .card-title {
+        font-size: 32px;
+    }
+    
+    /* TV Slider */
+    .tv-slider-container {
+        height: 380px;
+        border-radius: 0;
+    }
+    
+    .slide-details {
+        left: 20px;
+        bottom: 30px;
+        right: 20px;
+    }
+    
+    .slide-title {
+        font-size: 24px;
+    }
+    
+    .slide-desc {
+        font-size: 13px;
+    }
+    
+    /* Footer Directory Collapse Setup */
+    .footer-directory {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .directory-column {
+        width: 100%;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        gap: 0;
+    }
+    
+    .directory-group {
+        width: 100%;
+    }
+    
+    .directory-title {
+        padding: 15px 0;
+        margin-bottom: 0;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .directory-title::after {
+        content: '+';
+        font-size: 14px;
+        font-weight: 300;
+        transition: transform 0.2s ease;
+    }
+    
+    .directory-group.active .directory-title::after {
+        content: '−';
+        transform: rotate(180deg);
+    }
+    
+    .directory-group ul {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s cubic-bezier(0.25, 1, 0.5, 1), padding 0.3s ease;
+        padding-left: 10px;
+    }
+    
+    .directory-group.active ul {
+        max-height: 350px;
+        padding-bottom: 15px;
+    }
+    
+    .footer-bottom {
+        align-items: flex-start;
+    }
+    
+    .footer-legal {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .legal-links {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .legal-links a {
+        border: none;
+        padding: 0;
+    }
+    
+    .locale {
+        align-self: flex-start;
+    }
+}
+
+/* Small Screens (Mobile) */
+@media only screen and (max-width: 480px) {
+    .hero-title {
+        font-size: 34px;
+    }
+    
+    .hero-subhead {
+        font-size: 18px;
+    }
+    
+    .apple-button, .apple-button-secondary {
+        font-size: 15px;
+        padding: 8px 16px;
+    }
+}
